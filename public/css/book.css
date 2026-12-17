@@ -1,0 +1,132 @@
+/* Booking: the form, the slip beside it, the customer's own page and the parts the staff desk shares. */
+
+textarea { font: inherit; color: inherit; }
+.book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 36vw); grid-template-rows: auto 1fr; gap: 0 clamp(40px, 6vw, 120px); padding: clamp(20px, 2.6vw, 44px) var(--gutter) var(--space); }
+.book-head { grid-column: 1; }
+.book-head h1 { margin: 14px 0 clamp(20px, 2.4vw, 40px); font-size: clamp(2.25rem, 4.6vw, 5rem); color: var(--green); }
+.book-main { grid-column: 1; min-width: 0; }
+.book h2, .ticket h2 { font-size: var(--title-s); }
+
+/* The slip: car, trip and price. The hills run under the car from pickup to return. */
+.slip { grid-column: 2; grid-row: 1 / 3; position: sticky; top: 20px; align-self: start; padding: clamp(20px, 2vw, 36px) clamp(20px, 2.2vw, 40px) clamp(24px, 2.2vw, 40px); background: #fff; }
+.slip > img { width: 100%; height: min(17vw, 24svh); object-fit: contain; object-position: 50% 100%; }
+.slip h2 { margin-top: 14px; color: var(--green); }
+.slip .small { margin-top: 14px; }
+.slip-who { margin-top: 14px; }
+.trip-line { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; padding-top: 50px; line-height: 1.35; }
+.trip-hills { position: absolute; left: 0; top: 8px; width: 100%; height: 42px; overflow: hidden; color: var(--green); }
+.trip-hills .hills-fill { fill: color-mix(in srgb, var(--fog) 60%, transparent); }
+.trip-line p { display: grid; padding-top: 10px; }
+.trip-line p:first-of-type { border-left: 2px solid var(--green); padding-left: 12px; }
+.trip-line p:last-child { border-right: 2px solid var(--green); padding-right: 12px; text-align: right; }
+.trip-line span { font-size: var(--small); color: var(--grey); }
+.trip-line strong { font-size: 1.1875rem; font-weight: 600; white-space: nowrap; }
+.trip-line .trip-days { align-self: center; padding: 10px 8px 0; font-size: var(--small); }
+.price-lines { margin-top: 18px; }
+.price-lines div { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-top: 1px solid #c3cbc8; line-height: 1.35; }
+.price-lines small { display: block; font-size: var(--small); color: var(--grey); }
+.price-lines dd { white-space: nowrap; }
+.price-lines .price-total { align-items: baseline; padding-top: 16px; border-top: 2px solid var(--black); font-weight: 600; }
+.price-total dd { font-size: 1.75rem; font-weight: 700; letter-spacing: -.04em; }
+
+/* Changing the dates without leaving the page */
+.book-dates { border-block: 1px solid #aab5b0; }
+.book-dates summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 64px; cursor: pointer; list-style: none; }
+.book-dates summary::-webkit-details-marker { display: none; }
+.book-dates summary .display { font-size: var(--title-s); }
+.book-dates[open] summary .lane { display: none; }
+.book-dates .trip-form { grid-template-columns: 1fr 1fr; padding-bottom: 22px; }
+.book-dates .field { min-height: 84px; padding-block: 10px; border-bottom: 1px solid var(--rule); }
+.book-dates .trip-form .button { grid-column: 1 / -1; justify-self: start; min-height: 58px; margin-top: 22px; }
+.book-stop { display: grid; justify-items: start; gap: 18px; max-width: 54ch; padding: clamp(32px, 4vw, 64px) 0; }
+.book-stop h2 { font-size: var(--title-m); color: var(--green); }
+
+.book-form > section { padding-top: clamp(36px, 3.6vw, 64px); }
+.book-form h2 { margin-bottom: 18px; }
+.extra { display: grid; grid-template-columns: minmax(0, 12rem) 1fr; align-items: center; gap: 4px 24px; padding: 10px 0; border-top: 1px solid #c3cbc8; }
+.extra legend { float: left; padding: 0; } /* float lets a legend follow the layout */
+.extra .choice { flex-wrap: wrap; gap: 4px 10px; }
+.extra .choice label { font-size: 1.0625rem; }
+.extra .choice span { display: grid; align-content: center; min-height: 52px; padding: 4px 18px; opacity: 1; background: none; box-shadow: inset 0 0 0 1px #8b9992; line-height: 1.25; transition: background .2s, color .2s; }
+.extra .choice small { font-size: .8125rem; color: var(--grey); }
+.extra .choice label:hover span { box-shadow: inset 0 0 0 2px var(--green); }
+.extra .choice :checked + span { background: var(--green); box-shadow: none; color: #fff; }
+.extra .choice :checked + span small { color: #fff; }
+.extra .field-error { grid-column: 2; }
+
+.book-fields { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 26px 28px; }
+.text-field { display: grid; }
+.text-field:has(textarea), .book-form .text-field:first-child { grid-column: 1 / -1; }
+.text-field label { font-weight: 600; }
+.text-field small { font-size: var(--small); color: var(--grey); }
+.text-field input, .text-field textarea { width: 100%; min-height: 56px; margin-top: 6px; padding: 12px 16px; border: 1px solid #75827c; border-radius: 0; background: #fff; }
+.text-field textarea { display: block; resize: vertical; }
+.text-field [aria-invalid] { border: 2px solid #9c1c15; }
+.field-error { margin-top: 6px; color: #9c1c15; font-weight: 600; }
+.book-errors { margin-top: 28px; padding: 18px 22px; background: #fff; border-left: 4px solid #9c1c15; }
+.book-errors p { font-weight: 600; }
+.book-errors a { display: inline-block; padding: 4px 0; }
+.tick { display: flex; gap: 14px; align-items: start; cursor: pointer; }
+.tick input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--green); }
+.book-total { display: none; }
+.trap { position: absolute; left: -9999px; }
+.book-send { display: grid; justify-items: start; gap: 22px; max-width: 62ch; }
+.book-send .button { min-width: min(100%, 320px); }
+.book-send .field-error { margin-top: -14px; }
+.button:disabled { background: var(--fog); box-shadow: none; cursor: default; }
+.button-quiet { background: none; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.button-quiet:hover { background: var(--black); color: #fff; box-shadow: none; }
+
+/* The customer's own page */
+.ticket-head { display: grid; gap: 18px; padding: clamp(28px, 4vw, 72px) var(--gutter) 0; }
+.ticket-head h1 { color: var(--green); overflow-wrap: anywhere; }
+.ticket-head p { max-width: 58ch; font-size: var(--lead); }
+.ticket-head p:first-child { font-weight: 600; }
+.ticket blockquote { max-width: 58ch; margin: 8px 0 0; padding: 4px 0 4px 22px; border-left: 4px solid var(--green); font-size: var(--lead); white-space: pre-line; }
+.ticket blockquote footer { margin-top: 6px; font-size: var(--small); color: var(--grey); }
+.ticket-road { position: relative; z-index: 0; margin-top: clamp(20px, 3vw, 56px); padding-top: clamp(90px, 10vw, 190px); color: var(--green); --sky: #fff; }
+.ticket-road .ridge { bottom: auto; top: 0; height: clamp(90px, 10vw, 190px); overflow: hidden; }
+.ticket-road ol { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 0 var(--gutter) 28px; background: #fff; color: var(--black); }
+.ticket-road li { display: grid; color: var(--grey); }
+.ticket-road li:nth-child(2) { text-align: center; }
+.ticket-road li:nth-child(3) { text-align: right; }
+.ticket-road strong { font-size: var(--title-s); font-weight: 700; letter-spacing: -.04em; }
+.ticket-road [aria-current], .ticket-road li:has(~ [aria-current]) { color: var(--green-deep); }
+.ticket-body { display: grid; grid-template-columns: minmax(340px, 40vw) 1fr; gap: 40px clamp(40px, 6vw, 120px); padding: 0 var(--gutter) var(--space); background: linear-gradient(#fff 40%, var(--paper)); }
+.ticket-off .ticket-body { margin-top: 40px; }
+.ticket .slip { position: static; grid-area: auto; padding-inline: 0; background: none; }
+.ticket-text { padding-top: clamp(28px, 4vw, 64px); }
+.ticket-text dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; padding: 15px 0; border-top: 1px solid #c3cbc8; }
+.ticket-text dt { color: var(--grey); }
+.ticket-text dd { overflow-wrap: anywhere; }
+.ticket-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0; }
+.ticket-cancel summary { display: inline-block; cursor: pointer; list-style: none; }
+.ticket-cancel form { display: grid; justify-items: start; gap: 14px; padding-top: 12px; }
+
+.find { display: block; max-width: 900px; min-height: 60vh; }
+.find .book-fields { margin-top: 12px; }
+.find .button { justify-self: start; }
+
+@media (max-width: 899px) {
+  .book, .ticket-body { display: flex; flex-direction: column; gap: 0; }
+  .slip { position: static; align-self: stretch; margin: 0 calc(var(--gutter) * -1) 10px; padding-inline: var(--gutter); }
+  .slip > img { height: 34vw; }
+  .ticket .slip { margin-inline: 0; }
+  /* The slip has scrolled away, the total has not */
+  .book-total { position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; margin: 28px calc(var(--gutter) * -1) 0; padding: 10px var(--gutter); background: var(--black); color: #fff; }
+  .book-total strong { font-size: 1.375rem; font-weight: 700; letter-spacing: -.04em; }
+}
+@media (max-width: 559px) {
+  .extra, .book-fields { grid-template-columns: 1fr; }
+  .extra .choice label { flex: 1 1 auto; }
+  .extra .field-error { grid-column: 1; }
+  .book-dates .trip-form .button, .book-send .button, .ticket-actions .button, .find .button { width: 100%; justify-self: stretch; }
+  .book-dates .trip-form { grid-template-columns: 1.1fr 1.9fr; }
+  .book-dates .field-when { min-height: 60px; }
+  .ticket-text dl div { grid-template-columns: 6rem 1fr; }
+}
+@media print {
+  .site-header, .site-footer, .ticket-road, .ticket-actions, .ticket-cancel, .skip-link { display: none; }
+  .ticket-body { display: grid; grid-template-columns: 1fr 1fr; padding-bottom: 0; background: none; }
+  .ticket h1 { font-size: 2rem; }
+}

@@ -1,0 +1,232 @@
+/* AFRICAR design system: tokens, type, header, booking form, footer. */
+
+@font-face {
+  font-family: Montserrat; src: url(../assets/fonts/montserrat-latin.woff2) format("woff2");
+  font-weight: 100 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: Montserrat; src: url(../assets/fonts/montserrat-latin-ext.woff2) format("woff2");
+  font-weight: 100 900; font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4;
+}
+
+:root {
+  /* The first three are AFRICAR's brand colours */
+  --black: #000;
+  --green: #01844e;       /* booking actions, focus, names of cars */
+  --white: #fff;
+  --green-deep: #01673c;  /* small green text on light surfaces, and pressed buttons */
+  --fade: #02180f;        /* the dark green that black turns into */
+  --grey: #4d5752;        /* small secondary text */
+  --fog: #e2e9e5;         /* studio floor */
+  --paper: #f4f6f5;       /* studio wall */
+
+  --gutter: clamp(20px, 3.9vw, 72px);
+  --space: clamp(88px, 12vw, 200px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+
+  --small: .9375rem;
+  --lead: clamp(1.125rem, 1.35vw, 1.375rem);
+  --title-s: clamp(1.25rem, 1.7vw, 1.6875rem);
+  --title-m: clamp(1.75rem, 3.3vw, 3.375rem);
+  --title-l: clamp(2.25rem, 5.4vw, 6rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--black); font: 400 1rem/1.6 Montserrat, Arial, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h1, h2, h3, .display { font-weight: 700; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+h1, h2 { font-size: var(--title-l); }
+h3 { font-size: var(--title-m); }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; box-shadow: 0 0 0 3px var(--black); }
+[hidden] { display: none !important; }
+[id] { scroll-margin-top: 96px; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: fixed; left: 12px; top: -80px; z-index: 40; background: var(--green); color: #fff; padding: 12px 18px; }
+.skip-link:focus { top: 12px; }
+.small { font-size: var(--small); color: var(--grey); }
+.caption { font-size: .8125rem; line-height: 1.4; }
+
+.button { display: inline-grid; place-items: center; min-height: 58px; padding: 0 34px; border: 0; background: var(--green); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .25s, box-shadow .4s; }
+.button:hover { background: var(--green-deep); box-shadow: 0 0 44px rgb(1 132 78 / .55); }
+.button:active { background: var(--black); }
+/* Into the showroom: a turntable with a car on it that goes round */
+.room-link { display: inline-grid; gap: 8px; justify-items: center; }
+.room-link small { font-size: .8125rem; line-height: 1.3; color: var(--grey); }
+.button-room { grid-auto-flow: column; justify-content: center; gap: 14px; background: var(--black); color: #fff; }
+.button-room:hover { background: var(--green); box-shadow: none; }
+.button-room::before { content: ""; grid-area: 1 / 1; width: 26px; height: 12px; border: 1.5px solid #ffffff99; border-radius: 50%; }
+.button-room::after { content: ""; grid-area: 1 / 1; width: 6px; height: 6px; border-radius: 50%; background: #fff; offset: path("M0 6a13 6 0 1 0 26 0a13 6 0 1 0-26 0") 30%; offset-rotate: 0deg; place-self: start; margin-top: calc(50% - 6px); }
+.button-room:hover::after { animation: turntable 1.4s linear infinite; }
+@keyframes turntable { to { offset-distance: 130%; } }
+/* The underline is a lane marking: it runs forward on hover. */
+.lane { text-decoration: none; padding: 10px 0; background: linear-gradient(currentColor 0 0) 0 calc(100% - 6px) / 100% 1px no-repeat; }
+.lane:hover, a:hover > .lane { animation: lane .7s var(--ease); }
+@keyframes lane { 50% { background-size: 0 1px; background-position: 100% calc(100% - 6px); } 51% { background-size: 0 1px; background-position: 0 calc(100% - 6px); } }
+
+/* Header. Its lower edge is a line of real hills, see header.blade.php. */
+.site-header { --sky: var(--paper); position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 96px; padding: 0 var(--gutter) 18px; color: var(--black); transition: translate .5s var(--ease); }
+.site-header-dark { --sky: var(--black); position: fixed; inset: 0 0 auto; color: #fff; }
+.site-header.away:not(:has(:focus-visible)) { translate: 0 -100%; }
+.menu-open .site-header { translate: none; }
+.ridge { position: absolute; left: 0; bottom: 0; z-index: -1; width: 100%; height: 42px; overflow: visible; }
+.ridge .hills-fill { fill: var(--sky); transition: opacity .4s; }
+.hills-line { fill: none; stroke: currentColor; stroke-width: 1.25; opacity: .5; }
+.site-header-dark:not(.moved) .hills-fill, .ridge-way .hills-fill { opacity: 0; } /* on the first screen only the line shows */
+.ridge-way { clip-path: inset(0 calc(100% - var(--way, 0%)) -9px 0); }
+.ridge-way .hills-line { stroke-width: 2.25; opacity: 1; }
+.logo { grid-column: 2; grid-row: 1; }
+.logo img { width: 136px; }
+.site-nav { grid-row: 1; display: flex; gap: clamp(20px, 2.4vw, 40px); }
+.site-nav a, .header-end a { padding: 12px 0; text-decoration: none; white-space: nowrap; color: inherit; }
+.site-nav a { font-weight: 500; background: linear-gradient(currentColor 0 0) 50% calc(100% - 8px) / 0 2px no-repeat; transition: background-size .45s var(--ease); }
+.site-nav a:hover, .site-nav a[aria-current] { background-size: 100% 2px; }
+.site-nav .nav-extra, .menu-button { display: none; }
+.header-end { grid-column: 3; display: flex; justify-content: end; align-items: center; gap: 28px; }
+.header-phone { display: grid; justify-items: end; line-height: 1.25; }
+.header-phone small { font-size: .8125rem; opacity: .85; }
+.header-end .header-book { padding: 0 22px; min-height: 46px; line-height: 46px; background: var(--green); color: #fff; font-weight: 600; }
+.site-header-dark:not(.moved) .header-book { display: none; }
+@media (max-width: 899px) {
+  .site-header { height: 78px; padding-bottom: 14px; }
+  .ridge { height: 24px; }
+  .logo img { width: 108px; }
+  .header-end .header-book { display: none; }
+  .site-nav { font-size: var(--small); gap: 14px; }
+  .js .menu-button { display: flex; align-items: center; gap: 12px; justify-self: start; grid-row: 1; min-height: 48px; padding: 0; border: 0; background: none; z-index: 2; cursor: pointer; }
+  .menu-button i { position: relative; width: 22px; height: 8px; }
+  .menu-button i::before, .menu-button i::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: currentColor; transition: translate .4s var(--ease), rotate .4s var(--ease); }
+  .menu-button i::after { translate: 0 7px; }
+  .menu-open .menu-button i::before { translate: 0 3.5px; rotate: 45deg; }
+  .menu-open .menu-button i::after { translate: 0 3.5px; rotate: -45deg; }
+  .menu-open .site-header { color: #fff; background: none; }
+  .menu-open .logo, .menu-open .header-end { visibility: hidden; }
+  .js .site-nav { position: fixed; inset: 0; height: 100dvh; z-index: 1; display: flex; flex-direction: column; justify-content: end; gap: 0; padding: 88px var(--gutter) 40px; background: var(--black); color: #fff; visibility: hidden; clip-path: inset(0 0 100%); transition: clip-path .6s var(--ease), visibility .6s; }
+  .menu-open .site-nav { visibility: visible; clip-path: inset(0); background: linear-gradient(#000c, transparent 30%, #000 62%), url(../assets/africar/safari-900.webp) 40% 50% / cover no-repeat #000; }
+  .js .site-nav a { font-size: clamp(2rem, 10.4vw, 3rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; padding: 8px 0; translate: 0 50px; opacity: 0; transition: translate .7s var(--ease), opacity .5s; }
+  .menu-open .site-nav a { translate: none; opacity: 1; transition-delay: calc(.12s + var(--i, 0) * .06s); }
+  .js .site-nav .nav-extra { display: block; font-size: 1.125rem; letter-spacing: 0; font-weight: 500; }
+  .js .site-nav a:nth-child(4) { margin-bottom: 40px; }
+  .menu-open { overflow: hidden; }
+}
+
+/* Booking form. It takes its colour from where it stands: white on the road, dark on paper. */
+.trip-form { --rule: color-mix(in srgb, currentColor 34%, transparent); display: grid; grid-template-columns: 1.35fr 1.35fr .8fr 1.5fr auto; border-top: 1px solid var(--rule); }
+.field { position: relative; display: flex; flex-wrap: wrap; align-items: center; align-content: start; column-gap: 14px; min-height: 104px; padding: 18px 18px 14px 0; }
+.field::before { content: ""; position: absolute; left: 0; right: 18px; top: -2px; height: 3px; background: var(--green); scale: 0 1; transform-origin: 0 0; transition: scale .45s var(--ease); }
+.field:focus-within::before { scale: 1; }
+.field-label { float: left; width: 100%; padding: 0; font-size: var(--small); opacity: .82; } /* float lets a legend follow the layout */
+.field input:not([type=radio]), .field select { min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; font-size: 1.3125rem; cursor: pointer; color-scheme: light; }
+.field select { appearance: none; padding-right: 18px; background: linear-gradient(45deg, transparent 50%, currentColor 0) calc(100% - 6px) 55% / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 0) calc(100% - 1px) 55% / 5px 5px no-repeat; }
+.field option { color: var(--black); background: #fff; }
+.field [aria-invalid] { box-shadow: 0 2px 0 #d8473d; }
+/* The date reads "Tue 8 Dec". The real date input lies on top and shows itself while typing. */
+.date { position: relative; display: grid; align-items: center; min-width: 5.9rem; font-size: 1.3125rem; }
+.date > * { grid-area: 1 / 1; }
+.date input { width: 100%; }
+/* The calendar button inside is invisible, so the whole date shows the focus */
+.date:focus-within { outline: 3px solid var(--green); outline-offset: 3px; }
+.date input:focus-visible { outline: 0; box-shadow: none; }
+.date.pretty input:not(:focus-visible) { color: transparent; }
+.date.pretty input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.date.pretty input:focus-visible + output { visibility: hidden; }
+.date output { pointer-events: none; white-space: nowrap; }
+.stepper { display: flex; align-items: center; }
+.stepper input { width: 2.2ch; appearance: textfield; }
+.stepper input::-webkit-inner-spin-button { display: none; }
+.stepper button { display: none; width: 44px; height: 44px; border: 0; background: none; font-size: 1.5rem; font-weight: 300; cursor: pointer; transition: opacity .2s; }
+.stepper button:hover { opacity: .6; }
+.js .stepper button { display: block; }
+.js .stepper input { text-align: center; }
+.js .stepper button:first-child { margin-left: -15px; }
+.choice { display: flex; gap: 20px; }
+.choice label { position: relative; display: grid; align-items: center; min-height: 44px; font-size: 1.3125rem; white-space: nowrap; cursor: pointer; }
+.choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choice span { opacity: .66; background: linear-gradient(currentColor 0 0) 0 100% / 0 2px no-repeat; transition: opacity .25s, background-size .45s var(--ease); }
+.choice :checked + span { opacity: 1; background-size: 100% 2px; }
+.choice label:hover span { opacity: 1; }
+.choice :focus-visible + span { outline: 3px solid var(--green); outline-offset: 4px; }
+.trip-form .button { min-height: 104px; padding: 0 44px; font-size: 1.125rem; }
+.trip-errors { grid-column: 1 / -1; padding: 14px 0; color: #9c1c15; font-weight: 600; }
+@media (max-width: 1439px) {
+  .field { column-gap: 8px; }
+  .date, .field input:not([type=radio]), .field select, .choice label { font-size: 1.1875rem; }
+  .choice { gap: 16px; }
+  .trip-form .button { padding: 0 32px; }
+}
+@media (max-width: 1239px) {
+  .trip-form { grid-template-columns: 1fr 1fr; }
+  .field { min-height: 74px; padding-block: 8px; border-bottom: 1px solid var(--rule); }
+  .trip-form .button { grid-column: 1 / -1; min-height: 60px; margin-top: 14px; }
+}
+@media (max-width: 559px) {
+  .trip-form { grid-template-columns: 1.1fr 1.9fr; }
+  .field-when { grid-column: 1 / -1; flex-wrap: nowrap; min-height: 54px; padding-block: 4px; }
+  .field-when .field-label { width: 5.4rem; }
+  .field-when .time { margin-left: auto; }
+  .field:not(.field-when) { min-height: 72px; }
+  .field::before { right: 0; }
+  .field input:not([type=radio]), .field select, .date { font-size: 1.125rem; }
+  .choice { gap: 14px; }
+  .choice label { font-size: 1.0625rem; }
+  .field:has(.choice) { padding-right: 0; }
+}
+
+/* Footer. The night of the page ends: Rwanda at dawn, seven lines of real hills from north to south. The sun comes up in the east. */
+.site-footer { position: relative; background: linear-gradient(#000, var(--fade) 26%, #01492b 52%, #3c9069 66%); color: #fff; overflow: hidden; }
+.footer-call { position: relative; z-index: 1; display: grid; justify-items: center; gap: 18px; padding: clamp(80px, 9vw, 150px) var(--gutter) 0; text-align: center; }
+.footer-call .display { font-size: clamp(2rem, 8.6vw, 10rem); text-decoration: none; white-space: nowrap; }
+.footer-call p:last-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; }
+.relief { --tall: clamp(320px, 42vw, 900px); --step: calc(var(--tall) * .095); position: relative; height: var(--tall); margin-top: clamp(20px, 2vw, 48px); }
+.relief::before { content: ""; position: absolute; inset: -60% 0 0; background: radial-gradient(ellipse 74% 62% at 84% 61%, #fff, #f2fff8d9 7%, #cdf0dca6 17%, #9edcbb73 31%, #78c79f40 50%, #5cb78b1c 72%, transparent); }
+.relief-line { position: absolute; left: 0; top: calc(var(--n) * var(--step)); width: 100%; height: 42%; overflow: visible; pointer-events: none; --hill: color-mix(in oklab, #8cc7a9, #012a1a calc(var(--n) * 20%)); }
+.relief-line:last-of-type { --hill: var(--black); }
+.hills-top { stop-color: var(--hill); }
+.hills-mist { stop-color: color-mix(in oklab, var(--hill), #e4f6ec calc(46% - var(--n) * 7.6%)); }
+.relief .hills-line { stroke: #f0fff7; opacity: .22; }
+/* Places are road signs: each stands on its own line of hills, at its real longitude */
+.relief-place { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--n) * var(--step) + var(--y) * var(--tall) * .42); line-height: 1.25; }
+.relief-place::before { content: ""; position: absolute; bottom: -3px; width: 2px; height: 34px; margin-left: -1px; background: var(--black); }
+.relief-place > * { position: absolute; left: 0; bottom: 30px; translate: -50%; padding: 11px 16px; background: var(--black); color: #fff; white-space: nowrap; text-align: center; text-decoration: none; transition: translate .4s var(--ease); }
+.relief-place a:hover { translate: -50% -6px; }
+.relief-place small { display: block; font-size: .8125rem; font-weight: 400; }
+.relief-home a { background: #fff; color: var(--black); font-weight: 600; }
+/* The hills and the sun come up as you arrive */
+@supports (animation-timeline: view()) {
+  .motion .relief { view-timeline: --dawn; }
+  .motion .relief-line, .motion .relief-place, .motion .relief::before { animation: rise linear both; animation-timeline: --dawn; animation-range: entry 0% entry 100%; }
+  .motion .relief::before { --n: 5; }
+  @keyframes rise { from { transform: translateY(calc((var(--n) + 1) * 2vw)); } }
+}
+.footer-ground { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 36px var(--gutter); padding: 0 var(--gutter) 36px; background: var(--black); }
+.footer-ground img { width: 190px; }
+.footer-ground nav { display: flex; flex-wrap: wrap; justify-content: end; gap: 0 32px; }
+.footer-ground nav a { padding: 10px 0; text-decoration: none; }
+.footer-ground nav a:hover { text-decoration: underline; }
+.footer-ground p { grid-column: 1 / -1; max-width: 90ch; font-size: var(--small); color: #b5c4bd; }
+@media (max-width: 767px) {
+  .footer-call { gap: 14px; }
+  .relief { margin-top: 70px; }
+  .relief-place > * { padding: 9px 11px; font-size: var(--small); translate: calc(var(--x) * -100%); } /* signs near the edge stay on the screen */
+  .relief-place a:hover { translate: calc(var(--x) * -100%) -6px; }
+  .relief-home::before { height: 88px; }
+  .relief-home > * { bottom: 84px; }
+}
+@media (max-width: 767px) { .footer-ground { grid-template-columns: 1fr; } .footer-ground nav { display: grid; justify-content: start; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.phone-short { display: none; }
+@media (max-width: 899px) { .phone-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .phone-short { display: inline; } }
+@media (max-width: 379px) { .header-phone small { display: none; } }
+@media (max-width: 559px) { .footer-call p:last-child { gap: 10px 20px; } }
